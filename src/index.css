@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+
+:root {
+  --rakit-brand-50: #eff6ff;
+  --rakit-brand-200: #bfdbfe;
+  --rakit-brand-600: #2563eb;
+  --rakit-brand-700: #1d4ed8;
+  --rakit-brand-800: #1e40af;
+  --rakit-radius-md: 8px;
+}
+
+body {
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  background-color: #fafafa;
+  color: #0a0a0a;
+}
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.stage-grid {
+  background-color: #ffffff;
+  background-image: radial-gradient(#d4d4d8 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+dialog::backdrop {
+  background-color: rgba(10, 10, 10, 0.42);
+}

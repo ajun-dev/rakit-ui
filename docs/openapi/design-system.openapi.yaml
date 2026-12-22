@@ -1,0 +1,59 @@
+openapi: 3.1.0
+info:
+  title: RakitUI Design System Token Presets API
+  version: 1.0.0
+  description: >
+    Versioned read-only static JSON catalog providing curated Indonesian design system theme
+    presets for RakitUI. Runtime-validated with Zod and normalized to RFC 9457 Problem Details.
+servers:
+  - url: https://rakit-ui.vercel.app
+    description: Production static CDN
+paths:
+  /api/v1/token-presets.json:
+    get:
+      operationId: getTokenPresets
+      summary: Retrieve curated design system token presets
+      responses:
+        '200':
+          description: Validated token preset catalog
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenPresetCatalog'
+        '500':
+          description: Error normalized to RFC 9457 Problem Details
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+components:
+  schemas:
+    TokenPreset:
+      type: object
+      required: [id, name, tagline, brandHex, radiusMd, baseFontSize, modularRatio]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        tagline: { type: string }
+        brandHex: { type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
+        radiusMd: { type: integer, minimum: 0, maximum: 24 }
+        baseFontSize: { type: integer, enum: [14, 16] }
+        modularRatio: { type: number, enum: [1.125, 1.2, 1.25] }
+    TokenPresetCatalog:
+      type: object
+      required: [version, updatedAt, presets]
+      properties:
+        version: { type: string }
+        updatedAt: { type: string, format: date-time }
+        presets:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/TokenPreset' }
+    ProblemDetails:
+      type: object
+      required: [type, title, status, detail]
+      properties:
+        type: { type: string, format: uri }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
